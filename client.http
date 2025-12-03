@@ -1,4 +1,4 @@
-#Variables
+# Variables
 @baseUrl = http://localhost:3333
 
 # Health check
@@ -6,42 +6,33 @@
 GET {{baseUrl}}/health
 
 ###
+# @name login
+POST {{baseUrl}}/login
+Content-Type: application/json
 
-#Get rooms
-# @name getRooms
-GET {{baseUrl}}/rooms
+{}
 
 ###
 
-# Create room
+@accessToken = {{login.response.headers.Set-Cookie[0] | cookie 'accessToken'}}
+
+### 
+# @no-cookie-jar
+GET {{baseUrl}}/protected
+Cookie: accessToken=token_falso_que_nao_existe
+
+###
+
+GET {{baseUrl}}/protected
+Cookie: accessToken={{accessToken}}
+
+###
+
 # @name createRoom
 POST {{baseUrl}}/rooms
 Content-Type: application/json
 
 {
-  "name": "Room 1",
-  "description": "Room 1 description"
+  "name": "Sala de Testes",
+  "description": "Sala para demonstração de portfólio."
 }
-
-###
-
-@roomId = {{createRoom.response.body.$.roomId}}
-
-###
-
-#Get room questions
-# @name getRoomQuestions
-GET {{baseUrl}}/rooms/{{roomId}}/questions
-
-###
-
-# Create question
-# @name createQuestion
-POST {{baseUrl}}/rooms/{{roomId}}/questions
-Content-Type: application/json
-
-{
-  "question": "Pergunta aleatoria"
-}
-
-###
