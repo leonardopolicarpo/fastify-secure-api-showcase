@@ -1,11 +1,14 @@
 services:
-  nlw-agents-pg:
-    image: pgvector/pgvector:pg17
+  db:
+    image: postgres:18-alpine
     environment:
       POSTGRES_USER: user
       POSTGRES_PASSWORD: password
-      POSTGRES_DB: agents
+      POSTGRES_DB: api_db
     ports:
       - "5440:5432"
     volumes:
-      - ./docker/setup.sql:/docker-entrypoint-initdb.d/setup.sql
+      - pg_data:/var/lib/postgresql/data
+
+volumes:
+  pg_data:
