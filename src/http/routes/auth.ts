@@ -23,7 +23,11 @@ export const authRoutes: FastifyPluginAsyncZod =
   async app => {
     app.post(
       '/login',
-      
+      {
+        schema: {
+          body: BodyModel
+        },
+      },
       async (
         request: FastifyRequest<{ Body: LoginBody }>,
         reply
